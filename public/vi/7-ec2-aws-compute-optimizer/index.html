@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi" class="js csstransforms3d">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="description" content="">
+<meta name="author" content="journeyoftheaverageguy@gmail.com">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>Cấu hình tối ưu cho máy ảo với đề xuất từ AWS Compute Optimizer :: CHỌN KÍCH CỠ EC2 CHÍNH XÁC</title>
+
+    
+    <link href="/css/nucleus.css?1764142879" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1764142879" rel="stylesheet">
+    <link href="/css/hybrid.css?1764142879" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1764142879" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1764142879" rel="stylesheet">
+    <link href="/css/auto-complete.css?1764142879" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1764142879" rel="stylesheet">
+    <link href="/css/theme.css?1764142879" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1764142879" rel="stylesheet">
+    
+    <link href="/css/theme-workshop.css?1764142879" rel="stylesheet">
+    
+    
+
+    <script src="/js/jquery-3.3.1.min.js?1764142879"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/vi/7-ec2-aws-compute-optimizer/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/js/lunr.min.js?1764142879"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1764142879"></script>
+<script type="text/javascript">
+    
+        var baseurl = "\/\/localhost:1313\/\/vi";
+    
+</script>
+<script type="text/javascript" src="/js/search.js?1764142879"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-cloudwatch-intro/" title="Làm quen với Amazon CloudWatch" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/1-cloudwatch-intro/">
+          <b>1. </b>Làm quen với Amazon CloudWatch
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-create-iam-role/" title="Tạo một IAM Role để sử dụng với Amazon CloudWatch Agent" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/2-create-iam-role/">
+          <b>2. </b>Tạo một IAM Role để sử dụng với Amazon CloudWatch Agent
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-attach-iam-role/" title="Gắn CloudWatch IAM role với EC2 instance" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/3-attach-iam-role/">
+          <b>3. </b>Gắn CloudWatch IAM role với EC2 instance
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-install-cloudwatch-agent/" title="Cài đặt CloudWatch Agent Bucket" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-install-cloudwatch-agent/">
+          <b>4. </b>Cài đặt CloudWatch Agent Bucket
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-ec2-updated-rec/" title="Cập nhật Amazon EC2 Resource Optimization" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/5-ec2-updated-rec/">
+          <b>5. </b>Cập nhật Amazon EC2 Resource Optimization
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/6-ec2-rs-best-practices/" title="Các phương pháp hay nhất về kích thước phù hợp cho Amazon EC2" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/6-ec2-rs-best-practices/">
+          <b>6. </b>Các phương pháp hay nhất về kích thước phù hợp cho Amazon EC2
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/7-ec2-aws-compute-optimizer/" title="Cấu hình tối ưu cho máy ảo với đề xuất từ AWS Compute Optimizer" class="dd-item 
+        
+        active
+        
+        ">
+      <a href="/vi/7-ec2-aws-compute-optimizer/">
+          <b>7. </b>Cấu hình tối ưu cho máy ảo với đề xuất từ AWS Compute Optimizer
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/8-clean-up/" title="Clean up" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/8-clean-up/">
+          <b>8. </b>Clean up
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="http://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="//localhost:1313/7-ec2-aws-compute-optimizer/">English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="//localhost:1313/vi/7-ec2-aws-compute-optimizer/" selected>Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=8010556&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
+</left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>27-11-2023</font></i>
+    </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i>
+                <a href="https://www.linkedin.com/in/jotaguy"  style="color:orange">Gia Hưng</a>
+        </i>
+        </left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            <a href='/vi/'>Chọn kích cỡ EC2 chính xác</a> > Cấu hình tối ưu cho máy ảo với đề xuất từ AWS Compute Optimizer
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#phần-lý-thyết">PHẦN LÝ THYẾT</a></li>
+        <li><a href="#phần-thực-hành">PHẦN THỰC HÀNH</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Cấu hình tối ưu cho máy ảo với đề xuất từ AWS Compute Optimizer
+            </h1>
+          
+
+        
+
+
+
+	<h3 id="phần-lý-thyết">PHẦN LÝ THYẾT</h3>
+<h4 id="aws-compute-optimizer-là-gì">AWS Compute Optimizer là gì</h4>
+<p><strong>AWS Compute Optimizer</strong> là một dịch vụ không tính phí nhưng cần cung cấp đầy đủ <strong>quyền + metric</strong> để <strong>phân tích</strong> và <strong>đưa ra các đề xuất</strong> - giúp <strong>tránh việc sử dụng quá mức</strong> hoặc <strong>dưới mức cần thiết</strong> của 5 dịch vụ sau:</p>
+<ul>
+<li><strong>EC2 instances</strong></li>
+<li><strong>Auto Scaling groups</strong></li>
+<li><strong>EBS volumes</strong></li>
+<li><strong>Lambda functions</strong></li>
+<li>Dịch vụ container: <strong>ECS với máy ảo Fargate</strong></li>
+</ul>
+<p><strong>Đúc kết</strong>: trong khuôn khổ bài lab này, việc tối ưu chi phí khi sử dụng <strong>compute (EC2, Lambda, Fargate)</strong> cần làm theo thứ tự sau:</p>
+<ol>
+<li>Tối ưu <strong>instance type, cấu hình</strong></li>
+<li>Khi đã chắc chắn <strong>instance type, cấu hình</strong> đảm bảo được khối lượng công việc, tiến hành mua <strong>compute saving plans</strong> (<a href="https://000032.awsstudygroup.com/vi/5-ec2-updated-rec/">tham khảo bước 5</a>) để nhận được <strong>triết khấu</strong> lên đến <strong>66%</strong> so với việc <strong>chi trả theo hình thức on-demand</strong></li>
+</ol>
+<p><strong>Lưu ý</strong>: nếu <strong>bước 2</strong> thực hiện trước <strong>bước 1</strong> thì việc tối ưu sẽ thật sự vô nghĩa, như cách chúng ta chưa chắc chắn chiếc máy đó có phù hợp với khối lượng công việc hay chưa? <strong>quá mạnh - dẫn đến dư thừa</strong>, hoặc <strong>quá yếu - dẫn đến không thể xử lý workload</strong>, mà đã mua &amp; <strong>cam kết</strong> sử dụng máy <strong>trong 1 hoặc 3 năm</strong>.</p>
+<h4 id="aws-compute-optimizer-dựa-vào-gì-để-phân-tích-và-đưa-ra-các-đề-xuất">AWS Compute Optimizer dựa vào gì để phân tích và đưa ra các đề xuất</h4>
+<p><strong>AWS Compute Optimizer</strong> dựa vào <strong>metric</strong> được thu thập bằng <strong>CloudWatch</strong> trong khoảng thời gian <strong>14 ngày</strong> để phân tích và đưa ra các đề xuất, với các metric tiêu biểu như:</p>
+<ul>
+<li>CPUutilization</li>
+<li>Memory utilization: mem_used_percent (<strong>Linux</strong>) hoặc Available MBytes (<strong>Windows</strong>)</li>
+<li>VolumeReadBytes</li>
+<li>VolumeWriteBytes</li>
+</ul>
+<p>Ngoài ra, còn có các <strong>metric</strong> sau: <a href="https://docs.aws.amazon.com/compute-optimizer/latest/ug/metrics.html">link</a> và các <strong>custom metric</strong> đều cần đặt dưới một <strong>namespace</strong> là: <strong>CWAgent</strong></p>
+<p><strong>Lưu ý</strong>: bạn có thể đặt một <strong>namespace khác</strong> để dễ dàng theo dõi các <strong>custom metric</strong> trong dịch vụ <strong>CloudWatch</strong>, tuy nhiên nếu bạn muốn nhận đầy đủ các đề xuất từ <strong>AWS Compute Optimizer</strong> thì <strong>namespace:</strong> <strong>CWAgent</strong> là điều kiện bắt buộc của dịch vụ này.</p>
+<p>Bên cạnh đó, metric <strong>Memory utilization</strong> là <strong>custom metric</strong> nên không được khởi tạo mặc định, việc thiếu <strong>metric</strong> này sẽ làm sự chọn lựa <strong>cấu hình máy ảo EC2</strong> trở nên lệch lạc khi các đề xuất chỉ dựa trên <strong>metric CPU utilization</strong>! Do đó, cần cài đặt <strong>CloudWatch Agent</strong> trên các <strong>máy ảo EC2</strong> để thu thập <strong>metric memory</strong>.</p>
+<p><strong>Lưu ý</strong>: Tham khảo lại <strong>bước 1</strong> để hiểu về <strong>CloudWatch Agent</strong> <a href="https://000032.awsstudygroup.com/vi/1-cloudwatch-intro/">link</a></p>
+<ul>
+<li>Đăng nhập vào bảng điều khiển và truy cập <strong>Compute Optimizer</strong></li>
+</ul>
+<p><img src="/images/7/0001.1.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ul>
+<li>Chọn tab <strong>EC2 instances</strong> bên trái</li>
+<li>Chọn <strong>Instance</strong> mà bạn muốn tối ưu chi phí</li>
+<li>Nhấn <strong>View details</strong></li>
+</ul>
+<p><img src="/images/7/0001.2.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<p><strong>Ví dụ 1</strong>: Bức hình thể hiện đề xuất của dịch vụ <strong>AWS Compute Optimizer</strong> cho EC2 khi chỉ có metric <strong>CPU utilization</strong></p>
+<ul>
+<li>Current: EC2 có instance type là <strong>m5.xlarge</strong> tương ứng với <strong>4</strong> vCPU &amp; <strong>16</strong> Gib Memory</li>
+<li>Option: có <strong>3 đề xuất</strong> để tối ưu instance type, với <strong>option 1</strong> là <strong>r7g.large</strong> tương ứng với <strong>2</strong> vCPU &amp; <strong>16</strong> Gib Memory</li>
+<li><strong>Scroll down</strong> để xem thêm các đề xuất dạng chart</li>
+<li>CPU utilization: các đề xuất trên dựa vào mức sử dụng CPU của EC2</li>
+<li>Memory utilizaton: chưa có thông số nào về metric này, dẫn đến 3 đề xuất trên chưa thật sự tối ưu</li>
+</ul>
+<p><img src="/images/7/0001.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro">
+<img src="/images/7/0001.3.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<p><strong>Lưu ý</strong>: mức chi trả hàng tháng đã tiết kiệm được <strong>$ 79.6810</strong></p>
+<p><strong>Ví dụ 2</strong>: Bức hình thể hiện đề xuất của dịch vụ <strong>AWS Compute Optimizer</strong> cho EC2 khi có hai metric quan trọng: <strong>CPU utilization</strong> &amp; <strong>Memory utilizaton</strong></p>
+<ul>
+<li>Current: EC2 có instance type là <strong>t2.micro</strong> tương ứng với <strong>1</strong> vCPU &amp; <strong>1</strong> Gib Memory</li>
+<li>Option: có <strong>3 đề xuất</strong> để tối ưu instance type, với <strong>option 1</strong> là <strong>t4g.micro</strong> tương ứng với <strong>2</strong> vCPU &amp; <strong>1</strong> Gib Memory</li>
+<li><strong>Scroll down</strong> để xem thêm các đề xuất dạng chart</li>
+<li>CPU utilization: các đề xuất trên dựa vào mức sử dụng CPU của EC2</li>
+<li>Memory utilizaton: chưa có thông số nào về metric này, dẫn đến 3 đề xuất trên chưa thật sự tối ưu</li>
+</ul>
+<p><img src="/images/7/0002.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro">
+<img src="/images/7/0002.1.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<p><strong>Lưu ý</strong>: mức chi trả hàng tháng đã tiết kiệm được <strong>$ 2.9200</strong> nhiều hơn ở ví dụ 1 -&gt; Từ đó cho thấy, việc có <strong>đầy đủ metric</strong> sẽ giúp đưa ra các <strong>đề xuất chính xác</strong> trên mức độ sử dụng thật tế, giúp việc <strong>tiết kiệm đạt hiệu quả cao nhất</strong></p>
+<h4 id="aws-compute-optimizer-hỗ-trợ-đề-xuất-cho-các-instance-type-nào">AWS Compute Optimizer hỗ trợ đề xuất cho các instance type nào</h4>
+<p><strong>AWS Compute Optimizer</strong> hỗ trợ hầu hết các instance type với các loại phổ thông như: C5, M5, R5, T2, T3,&hellip; (<a href="https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html#requirements-ec2-instances">tham khảo</a>)</p>
+<p><strong>AWS Compute Optimizer</strong> <strong>không</strong> hỗ trợ các instance type sau: G2, G3, G4ad, G4dn, G5, G5g, Mac1,&hellip;(<a href="https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html#requirements-ec2-instances">tham khảo</a>)</p>
+<p><strong>Lưu ý</strong>: <strong>AWS Compute Optimizer</strong> không đề xuất cho <strong>Spot Instances</strong></p>
+<h4 id="điều-kiện-để-aws-compute-optimizer-hỗ-trợ-đề-xuất-cho-auto-scaling-group">Điều kiện để AWS Compute Optimizer hỗ trợ đề xuất cho Auto Scaling group</h4>
+<ul>
+<li>Chỉ chạy một loại phiên bản duy nhất (không có nhiều instance type)</li>
+<li>Các giá trị cho 3 nội dung: <strong>desired, minimum, and maximum</strong> capacity đều giống nhau (ví dụ: Auto Scaling group với số phiên bản cố định)</li>
+<li>Không có <strong>scaling policy</strong> được đính kèm.</li>
+<li>Không có <strong>phần ghi đè</strong> nào được cấu hình.</li>
+</ul>
+<p><strong>Ví dụ 3</strong>: Bức hình thể hiện đề xuất của dịch vụ <strong>AWS Compute Optimizer</strong> cho <strong>Auto Scaling group = ASG</strong>, với <strong>ASG</strong> được tạo tự động khi triển khai dịch vụ <strong>AWS Elastic Beanstalk</strong></p>
+<ul>
+<li>Chọn tab <strong>EC2 Auto Scaling groups</strong> bên trái</li>
+<li>Chọn <strong>EC2 Auto Scaling group</strong> mà bạn muốn tối ưu chi phí</li>
+<li>Nhấn <strong>View details</strong></li>
+</ul>
+<p><img src="/images/7/0003.1.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ol>
+<li>Đề xuất của dịch vụ <strong>AWS Compute Optimizer</strong></li>
+</ol>
+<ul>
+<li>Current: <strong>EC2 ASG</strong> có instance type là <strong>t2.micro</strong> tương ứng với <strong>1</strong> vCPU &amp; <strong>1</strong> Gib Memory</li>
+<li>Option: có <strong>2 đề xuất</strong> để tối ưu instance type, với <strong>option 1</strong> là <strong>t4g.micro</strong> tương ứng với <strong>2</strong> vCPU &amp; <strong>1</strong> Gib Memory và <strong>Estimated savings</strong> được <strong>$2.87/mo</strong> với <strong>Opportunity</strong> lên tới <strong>27.39%</strong></li>
+<li><strong>Scroll down</strong> để xem thêm các đề xuất dạng chart</li>
+</ul>
+<p><img src="/images/7/0003.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro">
+<img src="/images/7/0003%27.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ol start="2">
+<li>Đề xuất được <strong>xuất hiện đồng bộ</strong> trên giao diện EC2</li>
+</ol>
+<ul>
+<li>Có <strong>3 EC2</strong> thuộc <strong>ASG</strong></li>
+<li>Các EC2 đang ở trạng thái: <strong>Under-provisioned</strong></li>
+<li>Các EC2 này đang được quản lý bởi ASG</li>
+</ul>
+<p><img src="/images/7/0005.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<p><strong>Lưu ý</strong>: trong quá trình sử dụng <strong>ASG</strong> với nhu cầu khác nhau giữa các giá trị <strong>vd: desired=2, minimum=1, and maximum=4</strong> capacity, sẽ không nhận được đề xuất tối ưu từ <strong>AWS Compute Optimizer</strong>( tìm hiểu thêm dịch vụ Auto-Scaling-group, <a href="https://000006.awsstudygroup.com/vi/6-launchautoscalinggroup/">link</a>)</p>
+<h4 id="điều-kiện-để-aws-compute-optimizer-hỗ-trợ-đề-xuất-cho-ebs">Điều kiện để AWS Compute Optimizer hỗ trợ đề xuất cho EBS</h4>
+<ul>
+<li>
+<p>Đề xuất cho các loại ổ đĩa EBS <strong>SSD General Purpose (gp2 và gp3)</strong> và <strong>IOPS SSD (io1 và io2)</strong> được gắn vào EC2.</p>
+</li>
+<li>
+<p>EBS cần phải được <strong>gắn vào một EC2</strong> trong <strong>ít nhất 30 giờ liên tục</strong>.</p>
+</li>
+<li>
+<p>Chọn tab <strong>EBS volumes</strong> bên trái</p>
+</li>
+<li>
+<p>Chọn <strong>Volume ID</strong> mà bạn muốn tối ưu chi phí</p>
+</li>
+<li>
+<p>Nhấn <strong>View details</strong>
+<img src="/images/7/0004.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+</li>
+</ul>
+<p><strong>Ví dụ 4</strong>: Bức hình thể hiện đề xuất của dịch vụ <strong>AWS Compute Optimizer</strong> cho <strong>EBS</strong></p>
+<ul>
+<li>Current: <strong>SSD (gp2)</strong></li>
+<li>Option: với option 1, đề xuất sử dụng <strong>SSD (gp3)</strong></li>
+<li>IOPS: tăng lên <strong>3000</strong> nhưng <strong>giá rẻ hơn</strong>, tiết kiệm được $ 48.000 một tháng cho 1 ổ EBS</li>
+<li>Trong thật tế, số lượng ổ EBS đến hàng trăm với Volume size vài trăm GB, số tiền tiết kiệm được lên đến vài trăm USD/tháng</li>
+</ul>
+<p><img src="/images/7/0006.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<h4 id="điều-kiện-để-aws-compute-optimizer-hỗ-trợ-đề-xuất-cho-lambda">Điều kiện để AWS Compute Optimizer hỗ trợ đề xuất cho Lambda</h4>
+<ul>
+<li>
+<p><strong>Memory của lambda</strong> nhỏ hơn hoặc bằng 1792 MB (tương ứng 1.75 GB)</p>
+</li>
+<li>
+<p>Các hàm Lambda được gọi <strong>ít nhất 50 lần trong 14 ngày qua</strong></p>
+</li>
+</ul>
+<p><strong>Ví dụ 5</strong>: Bức hình thể hiện đề xuất của dịch vụ <strong>AWS Compute Optimizer</strong> cho <strong>Lambda</strong></p>
+<ol>
+<li>Lambda đang có trạng thái <strong>sử dụng dưới mức cần thiết</strong> (Memory under-provisioned)</li>
+</ol>
+<p><img src="/images/7/0007.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ol start="2">
+<li>Đề xuất tăng memory cho hàm Lambda</li>
+</ol>
+<ul>
+<li>Current: <strong>128 MB memory</strong></li>
+<li>Option: với option 1, đề xuất sử dụng <strong>160 MB memory</strong></li>
+</ul>
+<p><img src="/images/7/0008.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<h4 id="điều-kiện-để-aws-compute-optimizer-hỗ-trợ-đề-xuất-cho-fargate">Điều kiện để AWS Compute Optimizer hỗ trợ đề xuất cho Fargate</h4>
+<ul>
+<li>
+<p><strong>Amazon ECS</strong> chạy trên <strong>fargate</strong> có <strong>ít nhất 24 giờ hoạt động</strong> được ghi nhận bởi <strong>Cloudwatch</strong></p>
+</li>
+<li>
+<p>Có metric của <strong>Amazon ECS utilization</strong> từ <strong>14 ngày</strong> đã qua</p>
+</li>
+<li>
+<p>Không có các <strong>step scaling policy</strong> được gán vào <strong>Amazon ECS</strong> trên <strong>fargate</strong></p>
+</li>
+<li>
+<p>Không có các <strong>target scaling policy</strong> dựa trên các giá trị về <strong>CPU hoặc Ram</strong> của <strong>Amazon ECS</strong> trên <strong>fargate</strong></p>
+</li>
+<li>
+<p>Dịch vụ Fargate có trạng thái <strong>SteadyState</strong> hoặc <strong>MoreWork</strong>.</p>
+</li>
+</ul>
+<p><strong>Lưu ý</strong>
+Nếu <strong>target tracking policy</strong> được gán vào <strong>CPU của dịch vụ fargate</strong>, thì <strong>AWS Compute Optimizer</strong> chỉ đưa ra các đề xuất cho kích thước của <strong>memory</strong> và ngược lại.</p>
+<ul>
+<li>Chọn tab <strong>ECS services on Fargate</strong> bên trái</li>
+<li>Chọn <strong>Service name</strong> mà bạn muốn tối ưu chi phí</li>
+<li>Nhấn <strong>View details</strong>
+<img src="/images/7/0009.1.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></li>
+</ul>
+<p><strong>Ví dụ 6</strong>: Bức hình thể hiện đề xuất của dịch vụ <strong>AWS Compute Optimizer</strong> cho <strong>Fargate</strong></p>
+<ul>
+<li>Dịch vụ ECS trên Fargate</li>
+<li>Current Setting: CPU và Memory hiện tại</li>
+<li>Recommendation: cho CPU và Memory mới, tối ưu và tiết kiệm chi phí hơn khi chạy với nhiều máy ảo.</li>
+</ul>
+<p><img src="/images/7/0009.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<h3 id="phần-thực-hành">PHẦN THỰC HÀNH</h3>
+<ul>
+<li>
+<p>Trong phần này, chúng ta sẽ tiến hành <strong>opt in</strong> dịch vụ <strong>AWS Compute Optimizer</strong>! Sẽ không có bất kỳ yêu cầu về <strong>permision</strong> nếu bạn đang sử dụng <strong>IAM User</strong> có quyền <strong>Admin</strong>, nhưng giả sử bạn đang là <strong>bên triển khai</strong> dịch vụ cho công ty <strong>production</strong> thì khách hàng chỉ cung cấp cho bạn quyền tối thiểu để sử dụng trên dịch vụ <strong>AWS Compute Optimizer</strong>! Vậy dưới vai trò <strong>triển khai</strong> bạn cần thông báo đến khách hàng <strong>2 policy</strong> sau để được cấp quyền.</p>
+<ul>
+<li><strong>ComputeOptimizerReadOnlyAccess</strong> (được quản lý bởi AWS)</li>
+<li><strong>Specific service-linked role for Compute Optimizer</strong> (được quản lý bởi khách hàng)</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>Tạo <strong>policy</strong> service-linked role</li>
+</ol>
+<ul>
+<li>Đăng nhập vào bảng điều khiển và truy cập <strong>IAM</strong></li>
+</ul>
+<p><img src="/images/7/00011.1.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ul>
+<li>Trong giao diện IAM, chọn <strong>Policies</strong></li>
+<li>Nhấn <strong>Create policy</strong></li>
+</ul>
+<p><img src="/images/7/00011.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ul>
+<li>Chọn <strong>JSON</strong></li>
+<li>Dán đoạn code sau vào <strong>khung</strong>, chọn <strong>Next</strong></li>
+</ul>
+<pre tabindex="0"><code>{
+    &#34;Version&#34;: &#34;2012-10-17&#34;,
+    &#34;Statement&#34;: [
+        {
+            &#34;Effect&#34;: &#34;Allow&#34;,
+            &#34;Action&#34;: &#34;iam:CreateServiceLinkedRole&#34;,
+            &#34;Resource&#34;: &#34;arn:aws:iam::*:role/aws-service-role/compute-optimizer.amazonaws.com/AWSServiceRoleForComputeOptimizer*&#34;,
+            &#34;Condition&#34;: {
+                &#34;StringLike&#34;: {
+                    &#34;iam:AWSServiceName&#34;: &#34;compute-optimizer.amazonaws.com&#34;
+                }
+            }
+        },
+        {
+            &#34;Effect&#34;: &#34;Allow&#34;,
+            &#34;Action&#34;: &#34;iam:PutRolePolicy&#34;,
+            &#34;Resource&#34;: &#34;arn:aws:iam::*:role/aws-service-role/compute-optimizer.amazonaws.com/AWSServiceRoleForComputeOptimizer&#34;
+        },
+        {
+            &#34;Effect&#34;: &#34;Allow&#34;,
+            &#34;Action&#34;: &#34;compute-optimizer:UpdateEnrollmentStatus&#34;,
+            &#34;Resource&#34;: &#34;*&#34;
+        }
+    ]
+}
+</code></pre><p><img src="/images/7/00014.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ul>
+<li>Tại trang <strong>Review and create</strong>:
+<ul>
+<li>Name: <code>specific_service_linked_role_for_Compute_Optimizer</code></li>
+<li>Chọn: <strong>Create policy</strong></li>
+</ul>
+</li>
+</ul>
+<p><img src="/images/7/00015.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ol start="2">
+<li>Gắn quyền vào User</li>
+</ol>
+<ul>
+<li>Giả sử bạn có một User nhưng chưa có quyền như trong hình</li>
+<li>Chọn <strong>Add permissions</strong></li>
+</ul>
+<p><img src="/images/7/00016.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ul>
+<li>Chọn <strong>Attach policies directly</strong></li>
+<li>Trong khung tìm kiếm, gõ <code>compute</code></li>
+<li>Chọn <strong>ComputeOptimizerReadOnlyAccess</strong></li>
+<li>Chọn <strong>specific_service_linked_role_for_Compute_Optimizer</strong> (đã vừa được tạo ở bước trước)</li>
+<li>Chọn <strong>Next</strong></li>
+</ul>
+<p><img src="/images/7/00017.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ul>
+<li>Chọn Add permissions</li>
+</ul>
+<p><img src="/images/7/00018.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ol start="3">
+<li>Tiến hành <strong>Opt In</strong> dịch vụ <strong>AWS Compute Optimizer</strong></li>
+</ol>
+<ul>
+<li>Trong giao diện <strong>AWS Compute Optimizer</strong>, chọn <strong>Get started</strong></li>
+</ul>
+<p><strong>Lưu ý</strong>: AWS có thông báo mặc định, dịch vụ <strong>AWS Compute Optimizer</strong> là miễn phí, chúng ta chỉ chi trả chi phí khi: <strong>chuyển đổi cấu hình của compute + volumes và hoạt động monitoring của Cloudwatch</strong></p>
+<p><img src="/images/7/00018%27.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ul>
+<li>Chọn <strong>Only this account</strong></li>
+<li>Chọn <strong>Opt in</strong></li>
+</ul>
+<p><img src="/images/7/00019.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<p><strong>Lưu ý</strong>: Trong khuôn khổ bài lab này, chúng ta sẽ chọn <strong>Only this account</strong>, nhưng trong môi trường thật tế của doanh nghiệp, khi khách hàng chia <strong>2 môi trường</strong>: Dev-Test và Production bằng <strong>2 tài khoản AWS riêng biệt</strong> được quản lý bằng dịch vụ <strong>AWS Organizations</strong> (đọc thêm thông tin về <a href="https://000012.awsstudygroup.com/vi/">AWS Organizations</a>). Chúng ta sẽ chọn <strong>All member accounts of this organization</strong> (nằm vị trí bên trái) để nhận được đề xuất tối ưu cho tất cả compute và volumes
+có trong các tài khoản AWS thuộc <strong>organization</strong></p>
+<ul>
+<li>Trong trường hợp bạn chưa cung cấp đủ quyền cho User, kết quả <strong>Opt in</strong> sẽ trả về thông tin như hình bên dưới:</li>
+</ul>
+<p><img src="/images/7/00019%27.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ul>
+<li>Chúc mừng bạn đã <strong>Opt in</strong> thành công, hiện tại bạn sẽ không thấy bất kỳ một đề xuất nào như các ví dụ ở trong phần <strong>lý thuyết</strong> vì có thể mất tới <strong>12 giờ</strong> để <strong>AWS Compute Optimizer</strong> đưa ra đề xuất.</li>
+</ul>
+<p><img src="/images/7/00020.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<ul>
+<li>Sau 12 tiếng, với các tài nguyên thỏa mãn điều kiện như phần <strong>lý thuyết</strong> ở trên, bạn có thể click vào các đề mục:
+<ul>
+<li><strong>Dashboard</strong>: để xem tổng quan</li>
+<li><strong>EC2 instances, Auto Scaling groups, EBS volumes, Lambda functions, ECS services on Fargate</strong>: xem xét các đề xuất cụ thể cho việc tối ưu tài nguyên</li>
+</ul>
+</li>
+</ul>
+<p><img src="/images/7/00021.png?featherlight=false&amp;width=90pc" alt="CloudWatchIntro"></p>
+<p><strong>Lưu ý</strong>:</p>
+<ul>
+<li>Để có đề xuất đầy đủ cho <strong>EC2</strong> dựa trên metric <strong>Memory + Ram</strong>, vui lòng đọc lại phần <strong>lý thuyết</strong> ở trên và tham khảo lại từ bước 1 đến bước 4 để hiểu rõ và cài đặt <strong>CloudWatch Agent</strong> với <strong>namespace:</strong> là <strong>CWAgent</strong> (<a href="https://000032.awsstudygroup.com/vi/1-cloudwatch-intro/">link</a>)</li>
+</ul>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/vi/6-ec2-rs-best-practices/" title="Các phương pháp hay nhất về kích thước phù hợp cho Amazon EC2"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/vi/8-clean-up/" title="Clean up" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1764142879"></script>
+    <script src="/js/perfect-scrollbar.min.js?1764142879"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1764142879"></script>
+    <script src="/js/jquery.sticky.js?1764142879"></script>
+    <script src="/js/featherlight.min.js?1764142879"></script>
+    <script src="/js/highlight.pack.js?1764142879"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1764142879"></script>
+    <script src="/js/learn.js?1764142879"></script>
+    <script src="/js/hugo-learn.js?1764142879"></script>
+
+    <link href="/mermaid/mermaid.css?1764142879" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1764142879"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>

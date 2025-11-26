@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" class="js csstransforms3d">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="description" content="">
+<meta name="author" content="journeyoftheaverageguy@gmail.com">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>Optimal Configuration for Instances Using Recommendations from AWS Compute Optimizer :: URIGHT-SIZING BEST PRACTICES FOR AMAZON EC2</title>
+
+    
+    <link href="/css/nucleus.css?1764142879" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1764142879" rel="stylesheet">
+    <link href="/css/hybrid.css?1764142879" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1764142879" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1764142879" rel="stylesheet">
+    <link href="/css/auto-complete.css?1764142879" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1764142879" rel="stylesheet">
+    <link href="/css/theme.css?1764142879" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1764142879" rel="stylesheet">
+    
+    <link href="/css/theme-workshop.css?1764142879" rel="stylesheet">
+    
+    
+
+    <script src="/js/jquery-3.3.1.min.js?1764142879"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/7-ec2-aws-compute-optimizer/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/js/lunr.min.js?1764142879"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1764142879"></script>
+<script type="text/javascript">
+    
+        var baseurl = "\/\/localhost:1313\/";
+    
+</script>
+<script type="text/javascript" src="/js/search.js?1764142879"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/1-cloudwatch-intro/" title="Getting acquainted with Amazon CloudWatch" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/1-cloudwatch-intro/">
+          <b>1. </b>Getting acquainted with Amazon CloudWatch
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/2-create-iam-role/" title="Create an IAM Role for Amazon CloudWatch Agent" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/2-create-iam-role/">
+          <b>2. </b>Create an IAM Role for Amazon CloudWatch Agent
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/3-attach-iam-role/" title="Attach CloudWatch IAM role with EC2 instance" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/3-attach-iam-role/">
+          <b>3. </b>Attach CloudWatch IAM role with EC2 instance
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/4-install-cloudwatch-agent/" title="Install CloudWatch Agent Bucket" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/4-install-cloudwatch-agent/">
+          <b>4. </b>Install CloudWatch Agent Bucket
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/5-ec2-updated-rec/" title="Update Amazon EC2 Resource Optimization" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/5-ec2-updated-rec/">
+          <b>5. </b>Update Amazon EC2 Resource Optimization
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/6-ec2-rs-best-practices/" title="Best Practices for Right-Sizing Amazon EC2" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/6-ec2-rs-best-practices/">
+          <b>6. </b>Best Practices for Right-Sizing Amazon EC2
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/7-ec2-aws-compute-optimizer/" title="Optimal Configuration for Instances Using Recommendations from AWS Compute Optimizer" class="dd-item 
+        
+        active
+        
+        ">
+      <a href="/7-ec2-aws-compute-optimizer/">
+          <b>7. </b>Optimal Configuration for Instances Using Recommendations from AWS Compute Optimizer
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/8-clean-up/" title="Clean up" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/8-clean-up/">
+          <b>8. </b>Clean up
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="https://aws.amazon.com/blogs"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - FB Group</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="//localhost:1313/7-ec2-aws-compute-optimizer/" selected>English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="//localhost:1313/vi/7-ec2-aws-compute-optimizer/">Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <left>
+    
+     <b> Workshop</b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=8010556&style=0038&nbdigits=9&type=page&initCount=0" title="Migrate" Alt="web counter"   border="0" /></a>  <br>
+     <b> <a href="https://cloudjourney.awsstudygroup.com/">Cloud Journey</a></b> <br>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=7830807&style=0038&nbdigits=9&type=page&initCount=0" title="Total CLoud Journey" Alt="web counter"   border="0"   />
+     
+</left>
+<left>
+    <br>
+    <br>
+        <b> Last Updated </b> <br>
+        <i><font color=orange>27-11-2023</font></i>
+    </left>
+    <left>
+        <br>
+        <br>
+            <b> Team </b> <br>
+           
+            <i>
+                <a href="https://www.linkedin.com/in/jotaguy"  style="color:orange">Gia Hưng</a>
+        </i>
+        </left>
+
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            <a href='/'>Choose the correct EC2 size</a> > Optimal Configuration for Instances Using Recommendations from AWS Compute Optimizer
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#theory-section">THEORY SECTION</a></li>
+        <li><a href="#practical-section">PRACTICAL SECTION</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Optimal Configuration for Instances Using Recommendations from AWS Compute Optimizer
+            </h1>
+          
+
+        
+
+
+
+	<h3 id="theory-section">THEORY SECTION</h3>
+<h4 id="what-is-aws-compute-optimizer">What is AWS Compute Optimizer</h4>
+<p><strong>AWS Compute Optimizer</strong> is a free service that requires sufficient <strong>permissions + metrics</strong> to <strong>analyze</strong> and provide <strong>recommendations</strong> — helping avoid <strong>over-provisioning</strong> or <strong>under-provisioning</strong> for the following 5 services:</p>
+<ul>
+<li><strong>EC2 instances</strong></li>
+<li><strong>Auto Scaling groups</strong></li>
+<li><strong>EBS volumes</strong></li>
+<li><strong>Lambda functions</strong></li>
+<li>Container services: <strong>ECS with Fargate</strong></li>
+</ul>
+<p><strong>Conclusion</strong>: Within the scope of this lab, to optimize compute costs (EC2, Lambda, Fargate), follow this order:</p>
+<ol>
+<li>Optimize <strong>instance type and configuration</strong></li>
+<li>Once the <strong>instance type and configuration</strong> are confirmed to handle the workload properly, purchase <strong>Compute Savings Plans</strong> <a href="https://000032.awsstudygroup.com/vi/5-ec2-updated-rec/"></a> to receive up to <strong>66% discount</strong> compared to <strong>On-Demand</strong> pricing</li>
+</ol>
+<p><strong>Note</strong>: If step 2 is done before step 1, optimization becomes meaningless — like committing to a 1- or 3-year contract for an instance without knowing whether it is <strong>too powerful (wasteful)</strong> or <strong>too weak (cannot handle the workload)</strong>.</p>
+<h4 id="what-does-aws-compute-optimizer-use-for-analysis-and-recommendations">What does AWS Compute Optimizer use for analysis and recommendations</h4>
+<p><strong>AWS Compute Optimizer</strong> relies on <strong>metrics</strong> collected by <strong>CloudWatch</strong> over the past <strong>14 days</strong> to analyze and generate recommendations. Key metrics include:</p>
+<ul>
+<li>CPUUtilization</li>
+<li>Memory utilization: mem_used_percent (<strong>Linux</strong>) or Available MBytes (<strong>Windows</strong>)</li>
+<li>VolumeReadBytes</li>
+<li>VolumeWriteBytes</li>
+</ul>
+<p>Additionally, other metrics <a href="https://docs.aws.amazon.com/compute-optimizer/latest/ug/metrics.html"></a> and <strong>custom metrics</strong> must be placed under the namespace: <strong>CWAgent</strong></p>
+<p><strong>Note</strong>: You can use a different namespace for easier tracking in CloudWatch, but to receive full recommendations from <strong>AWS Compute Optimizer</strong>, the namespace <strong>CWAgent</strong> is mandatory.</p>
+<p>Moreover, <strong>Memory utilization</strong> is a <strong>custom metric</strong> and is not collected by default. Missing this metric leads to inaccurate EC2 instance recommendations when only <strong>CPU utilization</strong> is available! Therefore, the <strong>CloudWatch Agent</strong> must be installed on EC2 instances to collect memory metrics.</p>
+<p><strong>Note</strong>: Refer back to <strong>step 1</strong> to understand <strong>CloudWatch Agent</strong> <a href="https://000032.awsstudygroup.com/vi/1-cloudwatch-intro/"></a></p>
+<ul>
+<li>Log in to the console and navigate to <strong>Compute Optimizer</strong></li>
+</ul>
+<p><img src="/images/7/0001.1.png?featherlight=false&amp;width=90pc" alt="Compute Optimizer Dashboard"></p>
+<ul>
+<li>Select the <strong>EC2 instances</strong> tab on the left</li>
+<li>Choose the <strong>Instance</strong> you want to optimize</li>
+<li>Click <strong>View details</strong></li>
+</ul>
+<p><img src="/images/7/0001.2.png?featherlight=false&amp;width=90pc" alt="Select Instance"></p>
+<p><strong>Example 1</strong>: Screenshot showing AWS Compute Optimizer recommendations for EC2 with only <strong>CPU utilization</strong> metric</p>
+<ul>
+<li>Current: Instance type is <strong>m5.xlarge</strong> (4 vCPU &amp; 16 GiB Memory)</li>
+<li>Option: 3 recommendations, with <strong>option 1</strong> being <strong>r7g.large</strong> (2 vCPU &amp; 16 GiB Memory)</li>
+<li><strong>Scroll down</strong> to view chart-based recommendations</li>
+<li>CPU utilization: Recommendations based on EC2 CPU usage</li>
+<li>Memory utilization: No data available → recommendations are not fully optimized</li>
+</ul>
+<p><img src="/images/7/0001.png?featherlight=false&amp;width=90pc" alt="Example 1 - CPU only">
+<img src="/images/7/0001.3.png?featherlight=false&amp;width=90pc" alt="Example 1 - Charts"></p>
+<p><strong>Note</strong>: Monthly savings shown: <strong>$79.6810</strong></p>
+<p><strong>Example 2</strong>: Screenshot showing recommendations with both <strong>CPU utilization</strong> &amp; <strong>Memory utilization</strong></p>
+<ul>
+<li>Current: Instance type <strong>t2.micro</strong> (1 vCPU &amp; 1 GiB Memory)</li>
+<li>Option: 3 recommendations, with <strong>option 1</strong> being <strong>t4g.micro</strong> (2 vCPU &amp; 1 GiB Memory)</li>
+<li><strong>Scroll down</strong> for charts</li>
+<li>Both CPU and Memory metrics available → more accurate recommendations</li>
+</ul>
+<p><img src="/images/7/0002.png?featherlight=false&amp;width=90pc" alt="Example 2 - Full metrics">
+<img src="/images/7/0002.1.png?featherlight=false&amp;width=90pc" alt="Example 2 - Charts"></p>
+<p><strong>Note</strong>: Monthly savings: <strong>$2.9200</strong> — higher than Example 1 → Full metrics lead to more accurate and higher savings</p>
+<h4 id="which-instance-types-does-aws-compute-optimizer-support">Which instance types does AWS Compute Optimizer support</h4>
+<p><strong>AWS Compute Optimizer</strong> supports most instance types including common ones: C5, M5, R5, T2, T3, etc. <a href="https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html#requirements-ec2-instances"></a></p>
+<p>It does <strong>not</strong> support: G2, G3, G4ad, G4dn, G5, G5g, Mac1, etc. <a href="https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html#requirements-ec2-instances"></a></p>
+<p><strong>Note</strong>: No recommendations for <strong>Spot Instances</strong></p>
+<h4 id="conditions-for-aws-compute-optimizer-to-recommend-auto-scaling-groups">Conditions for AWS Compute Optimizer to recommend Auto Scaling groups</h4>
+<ul>
+<li>Only runs a single instance type</li>
+<li>Desired, minimum, and maximum capacity values are identical (fixed-size ASG)</li>
+<li>No scaling policies attached</li>
+<li>No launch configuration or launch template overrides</li>
+</ul>
+<p><strong>Example 3</strong>: Recommendations for an <strong>Auto Scaling group (ASG)</strong> created by <strong>AWS Elastic Beanstalk</strong></p>
+<ul>
+<li>Select <strong>EC2 Auto Scaling groups</strong> tab</li>
+<li>Choose the ASG</li>
+<li>Click <strong>View details</strong></li>
+</ul>
+<p><img src="/images/7/0003.1.png?featherlight=false&amp;width=90pc" alt="ASG Selection"></p>
+<ol>
+<li>Compute Optimizer recommendation</li>
+</ol>
+<ul>
+<li>Current: <strong>t2.micro</strong> (1 vCPU &amp; 1 GiB Memory)</li>
+<li>Option 1: <strong>t4g.micro</strong> (2 vCPU &amp; 1 GiB Memory) → <strong>$2.87/mo</strong> savings, <strong>27.39%</strong> opportunity</li>
+<li>Scroll down for charts</li>
+</ul>
+<p><img src="/images/7/0003.png?featherlight=false&amp;width=90pc" alt="ASG Recommendation">
+<img src="/images/7/0003%27.png?featherlight=false&amp;width=90pc" alt="ASG Charts"></p>
+<ol start="2">
+<li>Recommendations appear in EC2 console too</li>
+</ol>
+<ul>
+<li>3 instances in ASG show <strong>Under-provisioned</strong></li>
+</ul>
+<p><img src="/images/7/0005.png?featherlight=false&amp;width=90pc" alt="EC2 Under-provisioned"></p>
+<p><strong>Note</strong>: Dynamic ASGs (e.g., desired=2, min=1, max=4) will not receive recommendations <a href="https://000006.awsstudygroup.com/vi/6-launchautoscalinggroup/"></a></p>
+<h4 id="conditions-for-ebs-volume-recommendations">Conditions for EBS volume recommendations</h4>
+<ul>
+<li>
+<p>Supports <strong>gp2, gp3, io1, io2</strong> volumes attached to EC2</p>
+</li>
+<li>
+<p>Volume must be attached for at least <strong>30 consecutive hours</strong></p>
+</li>
+<li>
+<p>Select <strong>EBS volumes</strong> tab → Choose Volume ID → View details</p>
+</li>
+</ul>
+<p><img src="/images/7/0004.png?featherlight=false&amp;width=90pc" alt="EBS Selection"></p>
+<p><strong>Example 4</strong>: EBS recommendation</p>
+<ul>
+<li>Current: <strong>gp2</strong></li>
+<li>Option 1: <strong>gp3</strong> with 3000 IOPS → cheaper, saves <strong>$48.00/month per volume</strong></li>
+<li>Real-world savings can reach hundreds of USD/month with many large volumes</li>
+</ul>
+<p><img src="/images/7/0006.png?featherlight=false&amp;width=90pc" alt="EBS gp3 Recommendation"></p>
+<h4 id="conditions-for-lambda-recommendations">Conditions for Lambda recommendations</h4>
+<ul>
+<li>Lambda memory ≤ <strong>1792 MB</strong> (1.75 GB)</li>
+<li>Function invoked at least <strong>50 times</strong> in the last 14 days</li>
+</ul>
+<p><strong>Example 5</strong>: Lambda under-provisioned memory</p>
+<ol>
+<li>Memory under-provisioned warning</li>
+</ol>
+<p><img src="/images/7/0007.png?featherlight=false&amp;width=90pc" alt="Lambda Under-provisioned"></p>
+<ol start="2">
+<li>Recommendation: Increase from <strong>128 MB</strong> → <strong>160 MB</strong></li>
+</ol>
+<p><img src="/images/7/0008.png?featherlight=false&amp;width=90pc" alt="Lambda Memory Recommendation"></p>
+<h4 id="conditions-for-fargate-recommendations">Conditions for Fargate recommendations</h4>
+<ul>
+<li>ECS on Fargate has at least <strong>24 hours</strong> of activity recorded in CloudWatch</li>
+<li>ECS utilization metrics from the past <strong>14 days</strong></li>
+<li>No step scaling policies</li>
+<li>No target tracking policies based on CPU/RAM</li>
+<li>Service status: <strong>SteadyState</strong> or <strong>MoreWork</strong></li>
+</ul>
+<p><strong>Note</strong>: If target tracking is on CPU, recommendations are only for memory (and vice versa)</p>
+<ul>
+<li>Select <strong>ECS services on Fargate</strong> → Choose service → View details</li>
+</ul>
+<p><img src="/images/7/0009.1.png?featherlight=false&amp;width=90pc" alt="Fargate Selection"></p>
+<p><strong>Example 6</strong>: Fargate recommendation</p>
+<ul>
+<li>Current CPU/Memory settings</li>
+<li>Recommended optimized CPU/Memory → lower cost at scale</li>
+</ul>
+<p><img src="/images/7/0009.png?featherlight=false&amp;width=90pc" alt="Fargate Recommendation"></p>
+<h3 id="practical-section">PRACTICAL SECTION</h3>
+<ul>
+<li>
+<p>In this section, we will <strong>opt in</strong> to <strong>AWS Compute Optimizer</strong>! No special permissions are needed if using an Admin IAM user. However, in a real production deployment, customers typically grant minimal permissions. As an implementer, you must request these two policies:</p>
+<ul>
+<li><strong>ComputeOptimizerReadOnlyAccess</strong> (AWS-managed)</li>
+<li><strong>Specific service-linked role for Compute Optimizer</strong> (customer-managed)</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>Create service-linked role policy</li>
+</ol>
+<ul>
+<li>Go to <strong>IAM</strong></li>
+</ul>
+<p><img src="/images/7/00011.1.png?featherlight=false&amp;width=90pc" alt="IAM Dashboard"></p>
+<ul>
+<li>Select <strong>Policies</strong> → <strong>Create policy</strong></li>
+</ul>
+<p><img src="/images/7/00011.png?featherlight=false&amp;width=90pc" alt="Create Policy"></p>
+<ul>
+<li>Choose <strong>JSON</strong> and paste:</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Version&#34;</span>: <span style="color:#e6db74">&#34;2012-10-17&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Statement&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Action&#34;</span>: <span style="color:#e6db74">&#34;iam:CreateServiceLinkedRole&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:iam::*:role/aws-service-role/compute-optimizer.amazonaws.com/AWSServiceRoleForComputeOptimizer*&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Condition&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;StringLike&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;iam:AWSServiceName&#34;</span>: <span style="color:#e6db74">&#34;compute-optimizer.amazonaws.com&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Action&#34;</span>: <span style="color:#e6db74">&#34;iam:PutRolePolicy&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:iam::*:role/aws-service-role/compute-optimizer.amazonaws.com/AWSServiceRoleForComputeOptimizer&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Allow&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Action&#34;</span>: <span style="color:#e6db74">&#34;compute-optimizer:UpdateEnrollmentStatus&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;*&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><img src="/images/7/00014.png?featherlight=false&amp;width=90pc" alt="JSON Policy"></p>
+<ul>
+<li>On the <strong>Review and create</strong> page:
+<ul>
+<li>Name: <code>specific_service_linked_role_for_Compute_Optimizer</code></li>
+<li>Click <strong>Create policy</strong></li>
+</ul>
+</li>
+</ul>
+<p><img src="/images/7/00015.png?featherlight=false&amp;width=90pc" alt="Policy Name"></p>
+<ol start="2">
+<li>Attach permissions to the User</li>
+</ol>
+<ul>
+<li>Assume you have a User without the required permissions</li>
+<li>Click <strong>Add permissions</strong></li>
+</ul>
+<p><img src="/images/7/00016.png?featherlight=false&amp;width=90pc" alt="Add Permissions"></p>
+<ul>
+<li>Choose <strong>Attach policies directly</strong></li>
+<li>In the search box, type <code>compute</code></li>
+<li>Select <strong>ComputeOptimizerReadOnlyAccess</strong></li>
+<li>Select <strong>specific_service_linked_role_for_Compute_Optimizer</strong> (the policy just created)</li>
+<li>Click <strong>Next</strong></li>
+</ul>
+<p><img src="/images/7/00017.png?featherlight=false&amp;width=90pc" alt="Attach Policies"></p>
+<ul>
+<li>Click <strong>Add permissions</strong></li>
+</ul>
+<p><img src="/images/7/00018.png?featherlight=false&amp;width=90pc" alt="Confirm Attach"></p>
+<ol start="3">
+<li>Opt in to <strong>AWS Compute Optimizer</strong></li>
+</ol>
+<ul>
+<li>In the <strong>AWS Compute Optimizer</strong> console, click <strong>Get started</strong></li>
+</ul>
+<p><strong>Note</strong>: AWS displays a default notice that <strong>AWS Compute Optimizer</strong> is free. You only pay when you actually change compute/volume configurations and for CloudWatch monitoring.</p>
+<p><img src="/images/7/00018%27.png?featherlight=false&amp;width=90pc" alt="Get Started"></p>
+<ul>
+<li>Select <strong>Only this account</strong></li>
+<li>Click <strong>Opt in</strong></li>
+</ul>
+<p><img src="/images/7/00019.png?featherlight=false&amp;width=90pc" alt="Opt In"></p>
+<p><strong>Note</strong>: For this lab, we choose <strong>Only this account</strong>. In real enterprise environments where Dev/Test and Production are separated into different AWS accounts managed by <strong>AWS Organizations</strong> <a href="https://000012.awsstudygroup.com/vi/"></a>, you would select <strong>All member accounts of this organization</strong> (left option) to get recommendations across all accounts in the organization.</p>
+<ul>
+<li>If the User lacks sufficient permissions, the opt-in will fail with the error shown below:</li>
+</ul>
+<p><img src="/images/7/00019%27.png?featherlight=false&amp;width=90pc" alt="Permission Error"></p>
+<ul>
+<li>Congratulations! You have successfully opted in. You won’t see any recommendations yet (like in the theory examples) because it can take up to <strong>12 hours</strong> for <strong>AWS Compute Optimizer</strong> to generate them.</li>
+</ul>
+<p><img src="/images/7/00020.png?featherlight=false&amp;width=90pc" alt="Opt In Success"></p>
+<ul>
+<li>After 12 hours, for resources that meet the conditions described in the theory section, you can view recommendations under:
+<ul>
+<li><strong>Dashboard</strong>: Overview</li>
+<li><strong>EC2 instances, Auto Scaling groups, EBS volumes, Lambda functions, ECS services on Fargate</strong>: Detailed resource optimization recommendations</li>
+</ul>
+</li>
+</ul>
+<p><img src="/images/7/00021.png?featherlight=false&amp;width=90pc" alt="Recommendations Available"></p>
+<p><strong>Reminder</strong>:</p>
+<ul>
+<li>To get full <strong>EC2</strong> recommendations that include <strong>Memory + RAM</strong> metrics, review the theory section above and follow steps 1–4 to install <strong>CloudWatch Agent</strong> using the namespace <strong>CWAgent</strong> <a href="https://000032.awsstudygroup.com/vi/1-cloudwatch-intro/"></a></li>
+</ul>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/6-ec2-rs-best-practices/" title="Best Practices for Right-Sizing Amazon EC2"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/8-clean-up/" title="Clean up" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1764142879"></script>
+    <script src="/js/perfect-scrollbar.min.js?1764142879"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1764142879"></script>
+    <script src="/js/jquery.sticky.js?1764142879"></script>
+    <script src="/js/featherlight.min.js?1764142879"></script>
+    <script src="/js/highlight.pack.js?1764142879"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1764142879"></script>
+    <script src="/js/learn.js?1764142879"></script>
+    <script src="/js/hugo-learn.js?1764142879"></script>
+
+    <link href="/mermaid/mermaid.css?1764142879" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1764142879"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-158079754-2', 'auto');
+  ga('send', 'pageview');
+
+</script>
+  </body>
+</html>
